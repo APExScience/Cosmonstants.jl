@@ -22,23 +22,20 @@ julia> Cosmonstants.Unitless.c_0
 ## Switching between them
 
 The dispatch layer (`UnitlessSystem`, `UnitfullSystem`, `getUnitSystem`) comes from [UnitToggler.jl](https://github.com/rafaelab/UnitToggler.jl), which Cosmonstants.jl re-exports; see its [documentation](https://rafaelab.github.io/UnitToggler.jl/) for the details.
-Cosmonstants.jl plugs its two modules into it:
-
-- `getUnitSystemModule` returns `Unitless` for `UnitlessSystem` and `Unitfull` for `UnitfullSystem`.
-- Properties of a unit system are forwarded to the corresponding module, so `system.c_0` is either `Unitless.c_0` or `Unitfull.c_0`.
+Cosmonstants.jl connects its two modules to it through its own function `getUnitSystemModule`, which returns `Unitless` for `UnitlessSystem` and `Unitfull` for `UnitfullSystem`; formulas take their constants from that module.
 
 ```julia-repl
 julia> getUnitSystemModule(getUnitSystem(1.0u"K"))
 Cosmonstants.Unitfull
 
-julia> getUnitSystem(1.0).c_0
+julia> getUnitSystemModule(getUnitSystem(1.0)).c_0
 2.99792458e8
 ```
 
 This lets one method work both with plain numbers and with `Unitful` quantities:
 
 ```julia
-restEnergy(mass) = mass * getUnitSystem(mass).c^2
+restEnergy(mass) = mass * getUnitSystemModule(getUnitSystem(mass)).c^2
 ```
 
 ```julia-repl

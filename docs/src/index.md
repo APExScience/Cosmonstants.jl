@@ -8,7 +8,7 @@ Cosmonstants.jl builds on top of PhysicalConstants.jl to deliver extra constants
 - `Cosmonstants.Constants` exports CODATA2022 data as well as the extended sets defined in `constants/extended.jl`, `constants/hep.jl`, and `constants/astro.jl` so everything stays in sync with the registrar helpers used by the package.
 - The `@createConstantsForMasses` macro turns Corpuscles.jl particle masses into the same `@constant` entries used by PhysicalConstants; this is why `MassMuon`, `MassTau`, and the quark masses live in the same table as `SolarMass` and `PlanckConstant`.
 - `Cosmonstants.Unitfull` re-exports those constants under short aliases such as `c_0`, `ħ`, or `M☉`, while `Cosmonstants.Unitless` strips the units so you can work with raw SI numbers.
-- The two modules plug into [UnitToggler.jl](https://github.com/rafaelab/UnitToggler.jl) (re-exported), so `getUnitSystem(x).c_0` picks the unitful or unitless constant depending on `x`; see [Unit systems](@ref).
+- The two modules plug into [UnitToggler.jl](https://github.com/rafaelab/UnitToggler.jl) (re-exported), so `getUnitSystemModule(getUnitSystem(x)).c_0` picks the unitful or unitless constant depending on `x`; see [Unit systems](@ref).
 
 ## Quick start
 
@@ -27,7 +27,7 @@ Reference                     = definition
 julia> uf = getUnitSystem(Unitful.Quantity)
 UnitfullSystem()
 
-julia> uf.c_0
+julia> getUnitSystemModule(uf).c_0
 SpeedOfLightInVacuum (c_0)
 Value                         = 2.99792458e8 m s^-1
 Standard uncertainty          = 0.0 m s^-1
@@ -36,7 +36,7 @@ Reference                     = CODATA2022
 julia> ul = getUnitSystem(Float64)
 UnitlessSystem()
 
-julia> ul.c_0
+julia> getUnitSystemModule(ul).c_0
 2.99792458e8
 ```
 
