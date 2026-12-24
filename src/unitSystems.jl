@@ -1,3 +1,7 @@
+export
+	getUnitSystemModule
+
+
 # ----------------------------------------------------------------------------------------------- #
 #
 # The dispatch layer (`UnitlessSystem`, `UnitfullSystem`, `getUnitSystem`, …) is provided by UnitToggler.jl.
@@ -9,15 +13,19 @@ include("unitSystems/Unitless.jl")
 
 # ----------------------------------------------------------------------------------------------- #
 #
+@doc """
+	getUnitSystemModule(::Type{<: AbstractUnitSystem})
+	getUnitSystemModule(::AbstractUnitSystem)
+
+The module of constants for a unit system of UnitToggler.jl, given as a type or as an instance: `Unitless` for `UnitlessSystem`, with plain numbers in S.I. units, and `Unitfull` for `UnitfullSystem`, with `Unitful` quantities.
+Formulas take their constants from it, so that one expression serves both systems: `getUnitSystemModule(U).c_0`, with `U = getUnitSystem(x)`.
+"""
+function getUnitSystemModule end
+
 @inline getUnitSystemModule(::Type{UnitlessSystem}) = Unitless
 @inline getUnitSystemModule(::Type{UnitfullSystem}) = Unitfull
 @inline getUnitSystemModule(::UnitlessSystem) = Unitless
 @inline getUnitSystemModule(::UnitfullSystem) = Unitfull
-
-
-# forward property access to the corresponding namespace (e.g., `getUnitSystem(x).c_0`)
-Base.getproperty(::UnitlessSystem, s::Symbol) = getproperty(Unitless, s)
-Base.getproperty(::UnitfullSystem, s::Symbol) = getproperty(Unitfull, s)
 
 
 # ----------------------------------------------------------------------------------------------- #
