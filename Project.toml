@@ -1,6 +1,6 @@
 name = "Cosmonstants"
 uuid = "e0d7c536-3de7-4c2b-9b69-05e39c337d9a"
-version = "1.5.0"
+version = "1.5.1"
 authors = ["Rafael Alves Batista <rafaelab@users.noreply.github.com>"]
 
 [deps]
@@ -17,7 +17,7 @@ Corpuscles = "2.1"
 Measurements = "2.11"
 PhysicalConstants = "0.2"
 Reexport = "1"
-UnitToggler = "0.2"
+UnitToggler = "0.3"
 Unitful = "1.22"
 UnitfulAstro = "1.2.2"
 Test = "1"
