@@ -38,7 +38,7 @@ Reference                     = definition
 julia> uf = getUnitSystem(Unitful.Quantity)
 UnitfullSystem()
 
-julia> uf.SpeedOfLightInVacuum
+julia> getUnitSystemModule(uf).SpeedOfLightInVacuum
 SpeedOfLightInVacuum (c_0)
 Value                         = 2.99792458e8 m s^-1
 Standard uncertainty          = 0.0 m s^-1
@@ -47,7 +47,7 @@ Reference                     = CODATA2022
 julia> ul = getUnitSystem(Float64)
 UnitlessSystem()
 
-julia> ul.SpeedOfLightInVacuum
+julia> getUnitSystemModule(ul).SpeedOfLightInVacuum
 2.99792458e8
 ```
 

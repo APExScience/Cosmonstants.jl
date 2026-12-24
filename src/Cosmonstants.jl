@@ -18,8 +18,6 @@ import PhysicalConstants:
 import Unitful: 
 	AbstractQuantity,
 	Units
-import UnitToggler: 
-	getUnitSystemModule
 
 
 

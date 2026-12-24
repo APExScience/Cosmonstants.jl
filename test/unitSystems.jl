@@ -9,16 +9,12 @@
 		@test getUnitSystemModule(getUnitSystem(1. * u"m")) == Unitfull
 	end
 
-	@testset "test equivalence between property access and direct module access" begin
-		ul = UnitlessSystem()
-		uf = UnitfullSystem()
-
-		@test ul.c == Unitless.c
-		@test ul.h == Unitless.h
-		@test ul.G == Unitless.G
-		@test uf.c == Unitfull.c
-		@test uf.h == Unitfull.h
-		@test uf.G == Unitfull.G
+	@testset "constants through the module of a unit system" begin
+		@test getUnitSystemModule(getUnitSystem(1.0)).c_0 == Unitless.c_0
+		@test getUnitSystemModule(getUnitSystem(1.0 * u"m")).c_0 == Unitfull.c_0
+		@test parentmodule(getUnitSystemModule) === Cosmonstants
+		@test parentmodule(which(Base.getproperty, Tuple{UnitlessSystem, Symbol})) === Base
+		@test parentmodule(which(Base.getproperty, Tuple{UnitfullSystem, Symbol})) === Base
 	end
 
 	@testset "unitless values are the stripped S.I. unitfull values" begin
