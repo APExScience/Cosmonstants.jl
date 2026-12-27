@@ -25,23 +25,32 @@ The dispatch layer (`UnitlessSystem`, `UnitfullSystem`, `getUnitSystem`) comes f
 Cosmonstants.jl connects its two modules to it through its own function `getUnitSystemModule`, which returns `Unitless` for `UnitlessSystem` and `Unitfull` for `UnitfullSystem`; formulas take their constants from that module.
 
 ```julia-repl
-julia> getUnitSystemModule(getUnitSystem(1.0u"K"))
+julia> getUnitSystemModule(getUnitSystem(1.0 * u"K"))
 Cosmonstants.Unitfull
 
 julia> getUnitSystemModule(getUnitSystem(1.0)).c_0
 2.99792458e8
 ```
 
+For an instance of a unit system, the constants are also available directly as its properties:
+
+```julia-repl
+julia> getUnitSystem(1.0).c_0
+2.99792458e8
+```
+
+Cosmonstants.jl defines the two instances as the constants `ɄnitSys` (unitless) and `UnitSys` (unitful), which are public but not exported: `using Cosmonstants: ɄnitSys, UnitSys`.
+
 This lets one method work both with plain numbers and with `Unitful` quantities:
 
 ```julia
-restEnergy(mass) = mass * getUnitSystemModule(getUnitSystem(mass)).c^2
+restEnergy(mass) = mass * getUnitSystem(mass).c^2
 ```
 
 ```julia-repl
 julia> restEnergy(1.0)
 8.987551787368176e16
 
-julia> restEnergy(1.0u"kg")
+julia> restEnergy(1.0 * u"kg")
 8.987551787368176e16 kg m² s⁻²
 ```
