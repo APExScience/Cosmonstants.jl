@@ -1,7 +1,7 @@
 # Cosmonstants.jl
 
 Physical constants for astrophysics and high-energy physics, built on PhysicalConstants.jl (CODATA 2022), with particle masses from Corpuscles.jl and two parallel namespaces, `Unitfull` and `Unitless`, connected to the dispatch layer of UnitToggler.jl.
-Since 1.5.0 the dispatch layer (`UnitlessSystem`, `UnitfullSystem`, `getUnitSystem`, `@unitToggler`, …) lives in UnitToggler.jl, which is re-exported; since 1.5.1 `getUnitSystemModule` belongs to Cosmonstants.jl.
+Since 1.5.0 the dispatch layer (`UnitlessSystem`, `UnitfullSystem`, `getUnitSystem`, `@unitToggler`, …) lives in UnitToggler.jl, which is re-exported; since 1.5.1 `getUnitSystemModule` belongs to Cosmonstants.jl, and since 1.5.2 (UnitToggler 0.4) so do the instances `ɄnitSys` and `UnitSys`.
 Dependencies: PhysicalConstants, Corpuscles, Measurements, Unitful, UnitfulAstro, UnitToggler, Reexport (Measurements, Unitful, UnitfulAstro and UnitToggler are re-exported); Julia ≥ 1.11.
 UnitToggler is taken from GitHub (`rev = "main"`) through `[sources]` in `Project.toml`.
 
@@ -17,7 +17,7 @@ UnitToggler is taken from GitHub (`rev = "main"`) through `[sources]` in `Projec
   - `src/constants/extended.jl` (`DiracConstant`, `ħc`),
   - `src/constants/hep.jl` (particle masses from Corpuscles, Planck units, Schwinger fields, `r_e`, `λ_C`, `τ_n`, Fermi constant, Weinberg angle, `α_s`, `α_G`),
   - `src/constants/astro.jl` (IAU 2015 nominal `GM☉`, `GM🜨`, radii; `M☉`, `M🜨` derived from them and G; `L_Edd`; `T_CMB`, `u_CMB`).
-- `src/unitSystems.jl`: includes `src/unitSystems/Unitfull.jl` (constants under their short aliases plus shorthands such as `c`, `c²`, `mₑc²`, `ħcˆ³`) and `src/unitSystems/Unitless.jl` (every numeric constant of `Unitfull` with `ustrip`, i.e. S.I. values, uncertainties dropped); defines and exports `getUnitSystemModule`.
+- `src/unitSystems.jl`: includes `src/unitSystems/Unitfull.jl` (constants under their short aliases plus shorthands such as `c`, `c²`, `mₑc²`, `ħcˆ³`) and `src/unitSystems/Unitless.jl` (every numeric constant of `Unitfull` with `ustrip`, i.e. S.I. values, uncertainties dropped); defines and exports `getUnitSystemModule`, forwards the properties of a unit system to its module, and defines the public, unexported instances `ɄnitSys` and `UnitSys`.
 - `test/runtests.jl` includes `physicalConstants.jl` (values, aliases, uncertainties across precisions), `physics.jl` (regression against CODATA/IAU/PDG values and uncertainty propagation), `corpuscles.jl`, `unitSystems.jl`, `registry.jl`.
 - `docs/`: Documenter site (`index.md`, `listOfConstants.md`, `unitSystems.md`); `docs/Project.toml` points to the package through `[sources]`.
   `docs/make.jl` regenerates `docs/src/listOfConstants.md`, which is tracked: after adding or changing a constant, the regenerated table belongs in the same commit.
@@ -46,7 +46,8 @@ UnitToggler is taken from GitHub (`rev = "main"`) through `[sources]` in `Projec
 ## Design constraints
 
 - The unit system is chosen by dispatch through UnitToggler (`getUnitSystemModule(getUnitSystem(x)).c_0`), never by `x isa Quantity` branches.
-- `getUnitSystemModule` is the only bridge between UnitToggler and the namespaces; do not add methods of `Base.getproperty` on UnitToggler's types (removed in 1.5.1 as type piracy).
+- `getUnitSystemModule` is the bridge between UnitToggler and the namespaces; `U.c_0` is a shorthand for `getUnitSystemModule(U).c_0`, for instances only.
+  The two methods of `Base.getproperty` behind it are deliberate type piracy (removed in 1.5.1, restored in 1.5.2 because downstream packages such as ParticleInteractions.jl use them): keep them, and add no others on UnitToggler's types.
 - `Unitless` values are the S.I. values of `Unitfull`; tests assert `Unitless.x == ustrip(Unitfull.x)`.
 - Short aliases stay unexported, to keep the user's namespace clean; long names are exported.
 - `correspondingSymbol` depends on the `show` format of PhysicalConstants.jl, and `pdgReferenceKey` on an internal field of Corpuscles.jl: an update of either can break them silently, so check these first when a dependency changes.
