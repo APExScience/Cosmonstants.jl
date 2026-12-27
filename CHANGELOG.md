@@ -2,6 +2,19 @@
 
 
 ---
+## 1.5.2 - 2026-12-27
+
+### General
+- Add instructions for agentic workflows.
+- Require UnitToggler.jl 0.4, which no longer defines `ɄnitSys` and `UnitSys`.
+- The examples in the documentation write quantities as `1.0 * u"kg"` instead of `1.0u"kg"`.
+
+### Unit systems
+- The constants of a unit system are again available as its properties, as before 1.5.1: `U.c_0` is a shorthand for `getUnitSystemModule(U).c_0`, for an instance `U` of `UnitlessSystem` or `UnitfullSystem`.
+- New public, unexported constants `ɄnitSys = UnitlessSystem()` and `UnitSys = UnitfullSystem()`, so that, e.g., `Cosmonstants.ɄnitSys.c_0` works. They replace those of UnitToggler.jl, removed in its version 0.4.0.
+
+
+---
 ## 1.5.1 - 2026-12-24
 
 ### Unit systems
